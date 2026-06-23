@@ -1,0 +1,40 @@
+{
+  "name": "keeweb",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "node app.js",
+    "test": "node --test",
+    "escrow:local": "node scripts/setup-local-escrow.js",
+    "admin:list": "node scripts/admin-user-manager.js --action list",
+    "admin:status": "node scripts/admin-user-manager.js --action status",
+    "admin:promote": "node scripts/admin-user-manager.js --action promote",
+    "admin:demote": "node scripts/admin-user-manager.js --action demote",
+    "audit:backfill-password-titles": "node scripts/backfill-audit-password-titles.js",
+    "audit:backfill-password-titles:apply": "node scripts/backfill-audit-password-titles.js --apply"
+  },
+  "dependencies": {
+    "argon2": "0.44.0",
+    "bcrypt": "6.0.0",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.6",
+    "dotenv": "17.2.3",
+    "exceljs": "4.4.0",
+    "express": "4.22.1",
+    "express-rate-limit": "6.10.0",
+    "jimp": "^0.22.12",
+    "jsonwebtoken": "9.0.1",
+    "mongoose": "7.8.9",
+    "multer": "1.4.5-lts.1",
+    "qrcode-reader": "1.0.4",
+    "socket.io": "4.8.3"
+  },
+  "devDependencies": {
+    "nodemon": "3.0.1"
+  }
+}

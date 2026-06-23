@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "audit:root": "npm audit --omit=dev",
+    "audit:backend": "npm --prefix Backend audit",
+    "audit:frontend": "npm --prefix Frontend audit",
+    "audit:all": "npm run audit:root && npm run audit:backend && npm run audit:frontend",
+    "deps:unused:backend": "npx --yes depcheck Backend",
+    "deps:unused:frontend": "npx --yes depcheck Frontend --ignores=tailwindcss",
+    "deps:unused": "npm run deps:unused:backend && npm run deps:unused:frontend"
+  },
+  "dependencies": {
+    "crypto-js": "4.2.0"
+  },
+  "devDependencies": {
+    "sharp": "0.34.5"
+  }
+}

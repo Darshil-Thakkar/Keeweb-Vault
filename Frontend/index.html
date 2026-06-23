@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  The blue gradient inline style on <html> is applied by the browser at the
+  exact moment it parses this tag — before any CSS, before any script, before
+  any paint. This is the only guaranteed zero-flash technique.
+  The script inside <head> removes it for non-landing routes.
+-->
+<html lang="en" style="background:linear-gradient(135deg,#1976D2 0%,#1565C0 100%)">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/weblogo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Enterprise-grade password management with zero-knowledge encryption" />
+  <meta name="theme-color" content="#1976D2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <style>
+    html,
+    body,
+    #root {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+    }
+
+    .critical-bg {
+      width: 100%;
+      min-height: 100vh;
+      background: transparent;
+    }
+  </style>
+  <!--
+    Runs synchronously before any paint. For non-landing routes,
+    overrides the html inline style with the correct app background.
+    For / (landing), does nothing — the html inline style is already correct.
+  -->
+  <script>
+    (function () {
+      try {
+        var path = window.location && window.location.pathname ? window.location.pathname : '/';
+        var isLanding = path === '/' || path === '/index.html';
+        if (!isLanding) {
+          var mode = localStorage.getItem('themeMode') || 'light';
+          var bg = mode === 'dark' ? '#121212' : '#ffffff';
+          document.documentElement.style.background = bg;
+          document.documentElement.setAttribute('data-theme-mode', mode);
+          document.documentElement.setAttribute('data-route', 'app');
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <!-- Preload frequently used SVGs to prevent flickering -->
+  <link rel="preload" href="/vault.svg" as="image" type="image/svg+xml" />
+  <link rel="preload" href="/theme.svg" as="image" type="image/svg+xml" />
+  <link rel="preload" href="/folder.svg" as="image" type="image/svg+xml" />
+  <title>Key Vault</title>
+</head>
+
+<body>
+  <div id="root">
+    <!--
+      Matches exactly what React renders while isLoaded=false on the landing page.
+      No font/style mismatch, no visible swap when React takes over.
+    -->
+    <div style="position:fixed;inset:0;background:linear-gradient(135deg,#1976D2 0%,#1565C0 100%)"></div>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

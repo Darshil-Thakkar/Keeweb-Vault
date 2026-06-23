@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+svg,
+img[src$='.svg'],
+img[src*='.svg?'] {
+	-webkit-user-drag: none;
+	user-drag: none;
+}
